@@ -1,0 +1,159 @@
+team: integrations
+component: generic
+version: 1
+errors:
+  - code_id: 310000
+    ident: INTTIM01
+    slug: INTEGRATION_REQUEST_TIMEOUT
+    internal_code_path: INTEGRATIONS.GENERIC.TIMEOUT.REQUEST_TIMEOUT
+    http_status: 504
+    category: TIMEOUT
+    retryable: true
+    severity: MEDIUM
+    exposure_policy: user_visible
+    exception_source: 1P
+    title: Integration request timeout
+    message_key: appsBackend.integrations.errors.requestTimeout
+    message_fallback: The integration request timed out. Try again
+    possible_reasons:
+      - "Temporary network issues between Rippling and the third-party"
+      - "Third-party API took too long to respond (peak traffic, or temporary outage)"
+    remediation:
+      - "Retry the request"
+      - "Check your network connection and VPN/proxy settings"
+      - "If the issue continues, contact <a href=\"https://help.rippling.com/\" target=\"_blank\">Rippling Support</a>"
+    match:
+      exception_class: OAuthHTTPError
+      http_status: 504
+
+  - code_id: 310001
+    ident: INTVAL01
+    slug: INTEGRATION_VALIDATION_ERROR
+    internal_code_path: INTEGRATIONS.GENERIC.VALIDATION.VALIDATION_ERROR
+    http_status: 422
+    category: VALIDATION
+    retryable: false
+    severity: MEDIUM
+    exposure_policy: user_visible
+    exception_source: 1P
+    title: Integration validation error
+    message_key: appsBackend.integrations.errors.validationError
+    message_fallback: The request contains invalid data. Check your input and try again
+    possible_reasons:
+      - "Required fields are missing or use the wrong format (wrong data type or invalid value)"
+    remediation:
+      - "Verify the data format and required fields"
+    match:
+      exception_class: OAuthHTTPError
+      http_status: 422
+
+  - code_id: 310002
+    ident: INTFOR01
+    slug: INTEGRATION_FORBIDDEN_ERROR
+    internal_code_path: INTEGRATIONS.GENERIC.AUTH.FORBIDDEN_ERROR
+    http_status: 403
+    category: AUTHORIZATION
+    retryable: false
+    severity: HIGH
+    exposure_policy: user_visible
+    exception_source: 1P
+    title: Integration access forbidden
+    message_key: appsBackend.integrations.errors.forbiddenError
+    message_fallback: You don't have permission to perform this action
+    possible_reasons:
+      - "Your account lacks the required permissions or scopes for this operation"
+    remediation:
+      - "To continue, either request the required permissions from your admin or reconnect with a super admin account"
+    match:
+      exception_class: OAuthHTTPError
+      http_status: 403
+
+  - code_id: 310003
+    ident: INTSER01
+    slug: INTEGRATION_SERVER_ERROR
+    internal_code_path: INTEGRATIONS.GENERIC.SERVER.SERVER_ERROR
+    http_status: 500
+    category: SERVER_ERROR
+    retryable: true
+    severity: HIGH
+    exposure_policy: user_visible
+    exception_source: 1P
+    title: Integration server error
+    message_key: appsBackend.integrations.errors.serverError
+    message_fallback: The third-party service encountered an error. Try again later.
+    possible_reasons:
+      - "A temporary outage or maintenance at the third-party end"
+      - "Unexpected error returned by the third-party API"
+    remediation:
+      - "Wait a few minutes and retry"
+      - "If the issue continues, check the provider's status page and contact <a href=\"https://help.rippling.com/\" target=\"_blank\">Rippling Support</a>"
+    match:
+      exception_class: OAuthHTTPError
+      http_status: 500
+
+  - code_id: 310004
+    ident: INTAUT01
+    slug: INTEGRATION_UNAUTHORIZED_ERROR
+    internal_code_path: INTEGRATIONS.GENERIC.AUTH.UNAUTHORIZED_ERROR
+    http_status: 401
+    category: AUTHORIZATION
+    retryable: false
+    severity: HIGH
+    exposure_policy: user_visible
+    exception_source: 1P
+    title: Integration unauthorized access
+    message_key: appsBackend.integrations.errors.unauthorizedError
+    message_fallback: Authentication failed. Re-enter your credentials
+    possible_reasons:
+      - "Access token expired, was revoked, or is malformed"
+      - "The connected account lost required access or was disabled"
+    remediation:
+      - "Reconnect the integration to refresh credentials"
+      - "Confirm the connected account is active and has the required access, then retry"
+    match:
+      exception_class: OAuthHTTPError
+      http_status: 401
+
+  - code_id: 310005
+    ident: INTRAT01
+    slug: INTEGRATION_RATE_LIMIT_ERROR
+    internal_code_path: INTEGRATIONS.GENERIC.RATE_LIMIT.RATE_LIMIT_ERROR
+    http_status: 429
+    category: RATE_LIMIT
+    retryable: true
+    severity: MEDIUM
+    exposure_policy: user_visible
+    exception_source: 1P
+    title: Integration rate limit exceeded
+    message_key: appsBackend.integrations.errors.rateLimitError
+    message_fallback: Too many requests sent. Wait and retry later
+    possible_reasons:
+      - "Traffic or bulk operations exceeded the provider's rate limits"
+    remediation:
+      - "Wait for the rate limit to reset and try again"
+      - "Consider reducing the frequency of requests"
+    match:
+      exception_class: OAuthHTTPError
+      http_status: 429
+
+  - code_id: 310006
+    ident: INTRAT02
+    slug: INTEGRATION_GENERIC_ERROR
+    internal_code_path: INTEGRATIONS.GENERIC.GENERIC.GENERIC_ERROR
+    http_status: 500
+    category: GENERIC
+    retryable: true
+    severity: MEDIUM
+    exposure_policy: user_visible
+    exception_source: 1P
+    title: Integration generic error
+    message_key: appsBackend.integrations.errors.genericError
+    message_fallback: Something went wrong. Try again
+    possible_reasons:
+      - "An unexpected error occurred"
+      - "A temporary network or third-party issue caused the request to fail"
+    remediation:
+      - "Retry the action"
+      - "If the issue persists, contact <a href=\"https://help.rippling.com/\" target=\"_blank\">Rippling Support</a>"
+    match:
+      exception_class: OAuthHTTPError
